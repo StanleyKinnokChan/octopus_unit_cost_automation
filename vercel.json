@@ -1,7 +1,5 @@
 {
   "buildCommand": "",
   "outputDirectory": "public",
-  "routes": [
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  "regions": ["lhr1"]
 }

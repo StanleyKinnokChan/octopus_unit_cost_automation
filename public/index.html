@@ -1,81 +1,160 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="zh-HK">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0'>
-<title>Daily Electricity Rates</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電費 · 巴士 · 垃圾</title>
 <style>
-body { font-family: Arial, sans-serif; margin: 10px; padding: 0; }
-h1 { text-align: center; font-size: 1.5em; margin: 10px 0; }
-p { text-align: center; font-size: 0.9em; margin: 5px 0; }
-.table-container { display: flex; flex-direction: row; justify-content: center; gap: 8px; max-width: 100%; }
-table { border-collapse: collapse; width: 48%; max-width: 250px; flex: 1; }
-th, td { border: 1px solid #ddd; padding: 3px; text-align: center; font-size: 0.8em; }
-th { background-color: #f2f2f2; }
-tr:nth-child(even) { background-color: #f9f9f9; }
-.bin-info { text-align: center; font-size: 0.9em; margin-top: 10px; }
-@media (max-width: 400px) {
-    .table-container { flex-direction: column; align-items: center; }
-    table { width: 100%; max-width: 100%; }
+* { box-sizing: border-box; }
+/* Text scales with the screen so everything fits on one page; plain vmin is for old browsers. */
+html { font-size: 2.2vmin; font-size: min(2.6vw, 2.25vh); }
+body { margin: 0; padding: 1rem 1.4rem; background: #fff; color: #000; font-family: Arial, "Noto Sans TC", "Noto Sans CJK TC", sans-serif; line-height: 1.3; }
+h2 { margin: 0 0 .5rem; padding: .2rem .6rem; background: #000; color: #fff; font-size: 1.2rem; }
+.sub { border-top: 1px solid #000; padding-top: .4rem; font-size: 1.2rem; font-weight: bold; }
+section { padding-bottom: 1.2rem; }
+#clock { font-size: 1.5rem; font-weight: bold; padding-bottom: .5rem; }
+.now { font-size: 2.3rem; font-weight: bold; margin-bottom: .6rem; }
+.next { font-size: 1.6rem; }
+.row { display: flex; justify-content: space-between; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 1.2rem; margin-top: .4rem; }
+th, td { text-align: left; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid #000; }
+th { font-size: 1rem; border-bottom-width: 3px; }
+th:last-child, td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.live, .route { font-weight: bold; }
+#note { margin-top: .4rem; font-size: 1rem; }
+#bin { font-size: 1.4rem; font-weight: bold; }
+@media (max-width: 480px) { html { font-size: 3.4vmin; font-size: min(3.4vw, 2.25vh); } }
+/* The 9-inch pad stands upright: larger text, with row spacing that grows on taller screens. */
+@media (orientation: portrait) and (min-width: 481px) {
+  html { font-size: 2vmin; font-size: min(2.6vw, 1.95vh); }
+  h2, .sub { font-size: 1.4rem; }
+  section { padding-bottom: 2vh; }
+  #clock { font-size: 1.8rem; }
+  .now { font-size: 2.7rem; }
+  .next { font-size: 2.1rem; }
+  #bin { font-size: 1.9rem; }
+  table { font-size: 1.6rem; }
+  th { font-size: 1.2rem; }
+  th, td { padding-top: .85vh; padding-bottom: .85vh; }
+  #note { font-size: 1.2rem; }
+}
+@media (orientation: landscape) {
+  html { font-size: 2.4vmin; font-size: min(1.9vw, 2.6vh); }
+  .now { font-size: 1.7rem; }
+  .next { font-size: 1.4rem; }
+  main { display: flex; }
+  .left { width: 46%; padding-right: 1.4rem; }
+  .right { width: 54%; }
 }
 </style>
 </head>
 <body>
-<h1>⚡️Electricity Rates for 2026-12-30 (Wed)⚡️</h1>
-<p>Rates in p/kWh (inc. VAT). Updated daily at 22:00 UTC. Times in local UK time.</p>
-<div class='table-container'>
-<table>
-<tr><th>From</th><th>To</th><th>Rate (p/kWh)</th></tr>
-<tr><td>00:00</td><td>00:30</td><td>1.46**</td></tr>
-<tr><td>00:30</td><td>01:00</td><td>2.6</td></tr>
-<tr><td>01:00</td><td>01:30</td><td>3.19</td></tr>
-<tr><td>01:30</td><td>02:00</td><td>1.66**</td></tr>
-<tr><td>02:00</td><td>02:30</td><td>2.26</td></tr>
-<tr><td>02:30</td><td>03:00</td><td>1.66**</td></tr>
-<tr><td>03:00</td><td>03:30</td><td>1.7</td></tr>
-<tr><td>03:30</td><td>04:00</td><td>1.16**</td></tr>
-<tr><td>04:00</td><td>04:30</td><td>1.66**</td></tr>
-<tr><td>04:30</td><td>05:00</td><td>1.66**</td></tr>
-<tr><td>05:00</td><td>05:30</td><td>1.66</td></tr>
-<tr><td>05:30</td><td>06:00</td><td>1.66</td></tr>
-<tr><td>06:00</td><td>06:30</td><td>1.66</td></tr>
-<tr><td>06:30</td><td>07:00</td><td>8.35</td></tr>
-<tr><td>07:00</td><td>07:30</td><td>8.95</td></tr>
-<tr><td>07:30</td><td>08:00</td><td>12.36</td></tr>
-<tr><td>08:00</td><td>08:30</td><td>11.76</td></tr>
-<tr><td>08:30</td><td>09:00</td><td>14.86</td></tr>
-<tr><td>09:00</td><td>09:30</td><td>15.04</td></tr>
-<tr><td>09:30</td><td>10:00</td><td>16.42</td></tr>
-<tr><td>10:00</td><td>10:30</td><td>16.69</td></tr>
-<tr><td>10:30</td><td>11:00</td><td>16.76</td></tr>
-<tr><td>11:00</td><td>11:30</td><td>15.72</td></tr>
-</table><table><tr><th>From</th><th>To</th><th>Rate (p/kWh)</th></tr>
-<tr><td>11:30</td><td>12:00</td><td>16.59</td></tr>
-<tr><td>12:00</td><td>12:30</td><td>18.26</td></tr>
-<tr><td>12:30</td><td>13:00</td><td>19.43</td></tr>
-<tr><td>13:00</td><td>13:30</td><td>21.05</td></tr>
-<tr><td>13:30</td><td>14:00</td><td>22.2</td></tr>
-<tr><td>14:00</td><td>14:30</td><td>21.55</td></tr>
-<tr><td>14:30</td><td>15:00</td><td>23.69</td></tr>
-<tr><td>15:00</td><td>15:30</td><td>22.66</td></tr>
-<tr><td>15:30</td><td>16:00</td><td>24.33</td></tr>
-<tr><td>16:00</td><td>16:30</td><td>38.66</td></tr>
-<tr><td>16:30</td><td>17:00</td><td>40.41</td></tr>
-<tr><td>17:00</td><td>17:30</td><td>41.59</td></tr>
-<tr><td>17:30</td><td>18:00</td><td>41.74</td></tr>
-<tr><td>18:00</td><td>18:30</td><td>41.36</td></tr>
-<tr><td>18:30</td><td>19:00</td><td>41.6</td></tr>
-<tr><td>19:00</td><td>19:30</td><td>26.46</td></tr>
-<tr><td>19:30</td><td>20:00</td><td>27.22</td></tr>
-<tr><td>20:00</td><td>20:30</td><td>26.98</td></tr>
-<tr><td>20:30</td><td>21:00</td><td>25.48</td></tr>
-<tr><td>21:00</td><td>21:30</td><td>27.54</td></tr>
-<tr><td>21:30</td><td>22:00</td><td>22.61</td></tr>
-<tr><td>22:00</td><td>22:30</td><td>19.75</td></tr>
-<tr><td>22:30</td><td>23:00</td><td>15.65</td></tr>
-</table></div>
-<p class='bin-info'>🚮Next Bin Collection 下次收垃圾:</p>
-<p class='bin-info'>30 Dec 2026 (Wed) None scheduled (未知)</p>
-<p class='bin-info'>ics file required updating after 2026-12-14</p>
+<div id="clock"></div>
+<main>
+<div class="left">
+  <section>
+    <h2>現時電費</h2>
+    <div class="row now" id="now"></div>
+    <div class="sub">下一個時段</div>
+    <div class="row next" id="next"></div>
+  </section>
+  <section>
+    <h2>下次收垃圾</h2>
+    <div id="bin">載入中…</div>
+  </section>
+</div>
+<div class="right">
+  <section>
+    <h2>巴士 · Dungannon Road</h2>
+    <table>
+      <thead><tr><th>路線</th><th>前往</th><th>表定</th><th>預計／尚餘</th></tr></thead>
+      <tbody id="buses"></tbody>
+    </table>
+    <div id="note">載入中…</div>
+  </section>
+</div>
+</main>
+<script src="tariff.js"></script>
+<script>
+// ES5 only: e-ink pads often ship an old browser.
+var MINUTE = 60 * 1000, MAX_BUSES = 6, STALE = 12 * MINUTE;
+var DAYS = '日一二三四五六';
+var BINS = { 'General waste': '一般垃圾', 'Garden* and recycling': '花園垃圾＋回收', 'Recycling': '回收' };
+var data = null, failed = false;
+
+function set(id, html) {  // leave unchanged parts alone so e-ink does not flash
+  var el = document.getElementById(id);
+  if (el.lastHtml !== html) { el.innerHTML = html; el.lastHtml = html; }
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function two(n) { return (n < 10 ? '0' : '') + n; }
+function hm(d) { return two(d.getHours()) + ':' + two(d.getMinutes()); }
+function day(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + DAYS.charAt(d.getDay()) + '）'; }
+function period(p) {
+  return '<span>' + hm(p.start) + ' - ' + hm(p.end) + '</span><span>' +
+    (p.rate ? p.rate.toFixed(2) + 'p/kWh' : '免費') + '</span>';
+}
+
+function drawBuses(now) {
+  var stale = now - data.fetched > STALE, rows = '', count = 0;
+  for (var i = 0; i < data.buses.length && count < MAX_BUSES; i++) {
+    var b = data.buses[i], live = stale ? null : b.live, last = '---';
+    if ((live || b.sched) < now - MINUTE) continue;
+    if (b.cancelled) last = '取消';
+    else if (live) {
+      var mins = Math.max(0, Math.round((live - now) / MINUTE));
+      last = hm(new Date(live)) + '／' + (mins ? mins + '分鐘' : '即將到站');
+    }
+    rows += '<tr><td class="route">' + esc(b.route) + '</td><td>' + esc(b.to.split(',')[0]) + '</td><td>' +
+      hm(new Date(b.sched)) + '</td><td class="live">' + last + '</td></tr>';
+    count++;
+  }
+  set('buses', rows);
+  var note = hm(new Date(data.fetched)) + ' 更新';
+  if (!data.source) note = '暫時攞唔到巴士資料';
+  else if (stale) note = '資料過時，只顯示表定時間 · ' + note;
+  else if (!count) note = '暫時冇班次 · ' + note;
+  set('note', note);
+}
+
+function draw() {
+  var now = new Date(), current = periodAt(now);
+  set('clock', now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' +
+    DAYS.charAt(now.getDay()) + '）' + hm(now));
+  set('now', period(current));
+  set('next', period(periodAt(current.end)));
+  if (!data) {
+    if (failed) { set('note', '暫時攞唔到巴士資料'); set('bin', '---'); }
+    return;
+  }
+  drawBuses(now.getTime());
+  if (!data.bin) { set('bin', '日曆已過期，請更新'); return; }
+  var p = data.bin.date.split('-'), names = [];
+  for (var i = 0; i < data.bin.types.length; i++) names.push(BINS[data.bin.types[i]] || esc(data.bin.types[i]));
+  set('bin', day(new Date(p[0], p[1] - 1, p[2])) + ' ' + names.join('、'));
+}
+
+function load() {
+  var x = new XMLHttpRequest();
+  x.open('GET', '/api/board');
+  x.timeout = 25000;
+  x.onloadend = function () {
+    try {
+      var fresh = JSON.parse(x.responseText);
+      if (x.status !== 200) throw 0;
+      // Keep the last good bus list through a brief outage; it goes stale by itself.
+      if (fresh.source || !data || !data.source) data = fresh;
+      failed = false;
+    } catch (e) { failed = true; }
+    draw();
+  };
+  x.send();
+}
+
+function tick() { draw(); setTimeout(tick, MINUTE - Date.now() % MINUTE + 50); }
+tick();
+load();
+setInterval(load, 5 * MINUTE);
+</script>
 </body>
 </html>
